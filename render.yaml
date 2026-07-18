@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: reeferkontrol
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: JWT_SECRET
+        generateValue: true
+      - key: INITIAL_ADMIN_USER
+        value: admin
+      - key: INITIAL_ADMIN_PASSWORD
+        value: cc123
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+    disk:
+      name: reeferkontrol-data
+      mountPath: /var/data
+      sizeGB: 5
